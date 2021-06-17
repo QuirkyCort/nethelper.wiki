@@ -1,0 +1,170 @@
+**class nethelper.NetNode**
+
+   Bases: ``nethelper.Net``
+
+   The NetNode object is used to communicate between nodes.
+   You’ll need to run “connect” after object creation to connect to a
+   server.
+
+   :Returns:         
+      A NetNode object.
+
+   ``IN_BUFFER_LIMIT = 102400``
+
+   ``OUT_BUFFER_LIMIT = 102400``
+
+   **available(sender, title)**
+
+      Check if any messages are available to read.
+
+      :Parameters:      
+         * **sender** – String specifying the sender to check.
+
+         * **title** – String specifying the message title to check.
+
+      :Returns:         
+         Number of messages available to read.
+
+   **connect(host, name, group, port=None, wait=True, timeout=5)**
+
+      Connect to the server.
+
+      :Parameters:      
+         * **host** – A string specifying the IP or domain name of the server
+           to connect to.
+
+         * **name** – A string providing the name of this node. You can use
+           anything here. If a blank string is provided, the server will
+           assign you a random name that you can later read using
+           get_name().
+
+         * **group** – A string specifying the group that this node belongs to.
+           It must be a valid group that the server recognises.
+
+         * **port** – An integer specifying the server port.
+
+         * **wait** – If True, wait until connected or until timeout is reached
+           If False, return immediately.
+
+         * **timeout** – If still not connected after this time, exit this
+           function.
+
+      :Returns:         
+         True if connected. False if timeout is reached. If wait is
+         False, this will always return True.
+
+   **disconnect()**
+
+      Disconnect from the server.
+
+      :Returns:         
+         None
+
+   **get_all_msgs(sender, title, clear=True)**
+
+      Get the all messages from the queue.
+
+      :Parameters:      
+         * **sender** – String specifying the sender to check.
+
+         * **title** – String specifying the message title to check.
+
+         * **clear** – If False, the messages will not be removed from queue.
+
+      :Returns:         
+         A list of all messages in the queue.
+
+   **get_msg(sender, title, clear=True)**
+
+      Get the oldest message from the queue.
+
+      :Parameters:      
+         * **sender** – String specifying the sender to check.
+
+         * **title** – String specifying the message title to check.
+
+         * **clear** – If False, the message will not be removed from queue.
+
+      :Returns:         
+         One message.
+
+   **get_name()**
+
+      Get the name of this node.
+      This is used to find out your own node name if you are requesting
+      the server to issue you a random name.
+
+      :Returns:         
+         A string with your node name.
+
+   **get_peers()**
+
+      Get a list of nodes currently connected to the same group.
+
+      :Returns:         
+         A list of string containing the names of nodes.
+
+   **process_recv()**
+
+      Read all received data from the network buffer. You need to run
+      this regularly.
+
+      :Returns:         
+         None
+
+   **process_send()**
+
+      Send out all buffered data. You need to run this regularly (at
+      least every 1 second) even if there are no data to transmit, or
+      the node may be disconnected by the server.
+
+      :Returns:         
+         None
+
+   **send_msg(name, title, content, queue=False)**
+
+      Send a message to the output buffer. The message will only be
+      transmitted when process_send() is executed.
+
+      :Parameters:      
+         * **name** – String specifying the recipient name, or “ALL” to send
+           to all nodes in the group.
+
+         * **title** – String specifying the message title. This can be
+           anything, but it is good practice to use the variable name of
+           the content.
+
+         * **content** – The content to be sent. Anything that can be converted
+           to JSON can be used (eg. numbers, string, list, dict).
+
+         * **queue** – If set to True, the message will be queued at the
+           recipient. If set to False, the latest message will always
+           overwrite any unread messages.
+
+      :Returns:         
+         True if message was successfully sent to the output buffer.
+         False if the recipient name is not valid.
+
+   **share_variables(name, variables)**
+
+      Share all variables using the provided list of names. Variables
+      can be local or global. Variables sent using this function is
+      never queued.
+
+      :Parameters:      
+         * **name** – String specifying the recipient name, or “ALL” to send
+           to all nodes in the group.
+
+         * **variables** – List of strings specifying the variables to be
+           shared.
+
+   **update_globals(name, variables)**
+
+      Update globals variables using the provided list of names.
+      Variables must be global.
+
+      :Parameters:      
+         * **name** – String specifying the sender name.
+
+         * **variables** – List of strings specifying the variables to be
+           updated.
