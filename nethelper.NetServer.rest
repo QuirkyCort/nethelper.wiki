@@ -1,0 +1,33 @@
+**class nethelper.NetServer(host=None, port=None)**
+
+   Bases: ``nethelper.Net``
+
+   The NetServer object is used to setup a nethelper server. You should
+   not use this directly. Instead, run the nethelper file as a script
+   to start the server.
+
+   :Parameters:      
+      * **host** – A string specifying the interface address to bind to.
+
+      * **port** – An integer specifying the port to bind to.
+
+   :Returns:         
+      A NetServer object.
+
+   ``IN_BUFFER_LIMIT = 102400``
+
+   ``OUT_BUFFER_LIMIT = 102400``
+
+   ``VERBOSITY_INFO = 2``
+
+   ``VERBOSITY_WARNING = 1``
+
+   **disconnect(client)**
+
+   **disconnect_if_timeout()**
+
+   **listen(host, port=None)**
+
+   **loop(timeout=0)**
+
+   **print(level, *arg)**
