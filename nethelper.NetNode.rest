@@ -1,3 +1,40 @@
+**class nethelper.Net**
+
+   Bases: ``object``
+
+   Base class for NetNode and NetServer. It should not be used on its
+   own.
+
+   ``ALL_CLIENTS = b'\xff'``
+
+   ``DEFAULT_PORT = 65042``
+
+   ``FRAME_TYPE_AUTH = b'\x01'``
+
+   ``FRAME_TYPE_DATA = b'\x02'``
+
+   ``FRAME_TYPE_HEART = b'\x03'``
+
+   ``FRAME_TYPE_PEERS = b'\x04'``
+
+   ``FRAME_TYPE_REQ = b'\x05'``
+
+   ``FRAME_TYPE_SYSM = b'\x06'``
+
+   ``HEADER_SIZE = 11``
+
+   ``REQ_TYPE_DISCONNECT = 0``
+
+   ``REQ_TYPE_PEERS = 1``
+
+   ``SERVER_ADDR = b'\x00'``
+
+   ``SYSM_TYPE_NAME = 0``
+
+   ``UNKNOWN_ADDR = b'\xff'``
+
+   ``VERSION = b'020'``
+
 **class nethelper.NetNode**
 
    Bases: ``nethelper.Net``
@@ -124,7 +161,8 @@
    **send_msg(name, title, content, queue=False)**
 
       Send a message to the output buffer. The message will only be
-      transmitted when process_send() is executed.
+      transmitted when process_send() is executed. This function will
+      make a shallow copy of the content.
 
       :Parameters:      
          * **name** – String specifying the recipient name, or “ALL” to send
