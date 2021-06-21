@@ -187,7 +187,7 @@
 
       Share all variables using the provided list of names. Variables
       can be local or global. Variables sent using this function is
-      never queued.
+      never queued. This function is magical; learners should avoid it.
 
       :Parameters:      
          * **name** – String specifying the recipient name, or “ALL” to send
@@ -199,7 +199,8 @@
    **update_globals(name, variables)**
 
       Update globals variables using the provided list of names.
-      Variables must be global.
+      Variables must be global. This function is magical; learners
+      should avoid it.
 
       :Parameters:      
          * **name** – String specifying the sender name.
